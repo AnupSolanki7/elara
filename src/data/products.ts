@@ -62,7 +62,7 @@ export const products: Product[] = [
     reviewCount: 203,
     stock: 20,
     images: [
-      "https://images.unsplash.com/photo-1594938298603-c8148c4b4087?w=800&fit=crop&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMkxZ3vCDuCO4XrrkIL8O-L63zgN7zj6RJeQ&s",
       "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&fit=crop&q=80",
     ],
     colors: [

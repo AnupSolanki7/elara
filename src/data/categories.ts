@@ -14,7 +14,7 @@ export const categories: Category[] = [
 
 export const collections = [
   {
-    id: "col-001",
+    id: "col-1",
     title: "The Summer Edit",
     subtitle: "Lightweight essentials for warm days",
     image:
@@ -23,7 +23,7 @@ export const collections = [
     href: "/products?category=clothing",
   },
   {
-    id: "col-002",
+    id: "col-2",
     title: "Carry All Day",
     subtitle: "Bags built for the everyday",
     image:
@@ -32,7 +32,7 @@ export const collections = [
     href: "/products?category=accessories",
   },
   {
-    id: "col-003",
+    id: "col-3",
     title: "At Home",
     subtitle: "Objects that earn their place",
     image:

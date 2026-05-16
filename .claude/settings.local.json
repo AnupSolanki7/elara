@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\anups\\\\Desktop\\\\Personal\\\\elara\" -Recurse -Force)",
-      "Bash(Select-Object FullName)"
-    ]
-  }
-}
