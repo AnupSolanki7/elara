@@ -1,0 +1,64 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+%skeleton-base {
+  background: linear-gradient(
+    90deg,
+    v.$bg-secondary 25%,
+    #e8e8e5 50%,
+    v.$bg-secondary 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: v.$radius-md;
+}
+
+.spinner {
+  @include m.flex-center;
+  padding: v.$space-12;
+
+  .ring {
+    width: 28px;
+    height: 28px;
+    border: 2px solid v.$border;
+    border-top-color: v.$text-primary;
+    border-radius: v.$radius-full;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+.skeleton-card {
+  border-radius: v.$radius-xl;
+  overflow: hidden;
+
+  .skeletonImg {
+    @extend %skeleton-base;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .skeletonBody {
+    padding: v.$space-4;
+    @include m.flex-col;
+    gap: v.$space-2;
+  }
+}
+
+.skeletonLine {
+  @extend %skeleton-base;
+  height: 14px;
+  border-radius: v.$radius-sm;
+
+  &.short  { width: 60%; }
+  &.medium { width: 80%; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

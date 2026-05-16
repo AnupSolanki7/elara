@@ -1,0 +1,250 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.product-detail {
+  @include m.container;
+  padding-top: v.$space-8;
+  padding-bottom: v.$space-24;
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: v.$space-2;
+    margin-bottom: v.$space-8;
+    font-size: v.$text-sm;
+    color: v.$text-tertiary;
+
+    a {
+      transition: color v.$transition-fast;
+      &:hover { color: v.$text-primary; }
+    }
+
+    span { color: v.$text-primary; }
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-10;
+
+    @include m.lg {
+      grid-template-columns: 1fr 1fr;
+      gap: v.$space-16;
+    }
+  }
+
+  .details {
+    @include m.flex-col;
+    gap: v.$space-6;
+  }
+
+  .category {
+    @include m.label-text;
+    color: v.$text-tertiary;
+  }
+
+  .name {
+    @include m.heading-lg;
+    color: v.$text-primary;
+  }
+
+  .ratingRow {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+    color: #f59e0b;
+  }
+
+  .ratingText {
+    font-size: v.$text-sm;
+    font-weight: 600;
+  }
+
+  .reviewCount {
+    font-size: v.$text-sm;
+    color: v.$text-tertiary;
+  }
+
+  .priceRow {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  .price {
+    font-size: v.$text-3xl;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .originalPrice {
+    font-size: v.$text-xl;
+    color: v.$text-tertiary;
+    text-decoration: line-through;
+  }
+
+  .saveBadge {
+    @include m.label-text;
+    padding: 4px 10px;
+    background: #fef2f2;
+    color: #e85c4a;
+    border-radius: v.$radius-full;
+    font-size: 11px;
+  }
+
+  .description {
+    font-size: v.$text-base;
+    color: v.$text-secondary;
+    line-height: 1.7;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid v.$border;
+  }
+
+  .optionGroup {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .optionLabel {
+    font-size: v.$text-sm;
+    font-weight: 600;
+    color: v.$text-primary;
+    display: flex;
+    gap: v.$space-2;
+
+    span {
+      font-weight: 400;
+      color: v.$text-secondary;
+    }
+  }
+
+  .colorOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+  }
+
+  .colorBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: v.$radius-full;
+    border: 2.5px solid transparent;
+    transition: all v.$transition-fast;
+    position: relative;
+
+    &.selected {
+      border-color: v.$text-primary;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: v.$radius-full;
+        border: 1px solid v.$white;
+      }
+    }
+
+    &:hover:not(.selected) {
+      transform: scale(1.1);
+    }
+  }
+
+  .sizeOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+  }
+
+  .sizeBtn {
+    height: 40px;
+    min-width: 52px;
+    padding: 0 v.$space-3;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-md;
+    font-size: v.$text-sm;
+    font-weight: 500;
+    color: v.$text-secondary;
+    transition: all v.$transition-fast;
+
+    &:hover:not(:disabled) {
+      border-color: v.$text-primary;
+      color: v.$text-primary;
+    }
+
+    &.selected {
+      background: v.$text-primary;
+      color: v.$white;
+      border-color: v.$text-primary;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+  }
+
+  .stock {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+
+    strong { color: v.$text-primary; }
+
+    &.low {
+      color: #e85c4a;
+      strong { color: #e85c4a; }
+    }
+  }
+
+  .ctas {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: v.$space-3;
+  }
+
+  .addBtn {
+    height: 56px;
+    background: v.$text-primary;
+    color: v.$white;
+    border-radius: v.$radius-lg;
+    font-size: v.$text-base;
+    font-weight: 600;
+    transition: all v.$transition-fast;
+
+    &:hover { background: #2c2c2c; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+
+  .wishlistBtn {
+    width: 56px;
+    height: 56px;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-lg;
+    @include m.flex-center;
+    color: v.$text-secondary;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      border-color: v.$text-primary;
+      color: v.$text-primary;
+    }
+
+    &.wishlisted {
+      background: v.$text-primary;
+      color: v.$white;
+      border-color: v.$text-primary;
+    }
+  }
+
+  .related {
+    margin-top: v.$space-24;
+  }
+}

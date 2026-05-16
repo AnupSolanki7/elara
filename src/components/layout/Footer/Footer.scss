@@ -1,0 +1,95 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.footer {
+  margin-top: v.$space-24;
+  border-top: 1px solid v.$border;
+  background: v.$bg-secondary;
+
+  .top {
+    @include m.container;
+    padding-top: v.$space-16;
+    padding-bottom: v.$space-16;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-12;
+
+    @include m.md {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+
+  .brand {
+    @include m.flex-col;
+    gap: v.$space-4;
+  }
+
+  .logo {
+    font-size: v.$text-2xl;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+
+    span { opacity: 0.4; }
+  }
+
+  .tagline {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+
+  .col {
+    @include m.flex-col;
+    gap: v.$space-4;
+  }
+
+  .colTitle {
+    font-size: v.$text-xs;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: v.$text-tertiary;
+  }
+
+  .colLinks {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .colLink {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    transition: color v.$transition-fast;
+
+    &:hover { color: v.$text-primary; }
+  }
+
+  .bottom {
+    @include m.container;
+    @include m.flex-between;
+    padding-top: v.$space-6;
+    padding-bottom: v.$space-6;
+    border-top: 1px solid v.$border;
+    flex-wrap: wrap;
+    gap: v.$space-3;
+  }
+
+  .copyright {
+    font-size: v.$text-sm;
+    color: v.$text-tertiary;
+  }
+
+  .legal {
+    display: flex;
+    gap: v.$space-6;
+  }
+
+  .legalLink {
+    font-size: v.$text-sm;
+    color: v.$text-tertiary;
+    transition: color v.$transition-fast;
+
+    &:hover { color: v.$text-secondary; }
+  }
+}

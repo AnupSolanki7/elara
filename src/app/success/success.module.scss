@@ -1,0 +1,142 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.page {
+  @include m.container;
+  padding-top: v.$space-20;
+  padding-bottom: v.$space-24;
+  @include m.flex-col;
+  align-items: center;
+  text-align: center;
+  animation: fade-in 0.5s ease both;
+}
+
+.icon {
+  width: 80px;
+  height: 80px;
+  border-radius: v.$radius-full;
+  background: #f0fdf4;
+  @include m.flex-center;
+  margin-bottom: v.$space-8;
+  color: #16a34a;
+}
+
+.title {
+  @include m.heading-lg;
+  margin-bottom: v.$space-3;
+}
+
+.subtitle {
+  font-size: v.$text-lg;
+  color: v.$text-secondary;
+  max-width: 480px;
+  line-height: 1.65;
+  margin-bottom: v.$space-10;
+}
+
+.orderId {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-2;
+  padding: v.$space-3 v.$space-5;
+  background: v.$bg-secondary;
+  border-radius: v.$radius-lg;
+  font-size: v.$text-sm;
+  margin-bottom: v.$space-10;
+
+  strong {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: v.$space-4;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-2;
+  height: 52px;
+  padding: 0 v.$space-8;
+  background: v.$text-primary;
+  color: v.$white;
+  border-radius: v.$radius-full;
+  font-size: v.$text-sm;
+  font-weight: 600;
+  transition: all v.$transition-fast;
+
+  &:hover {
+    background: #2c2c2c;
+  }
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 v.$space-8;
+  border: 1.5px solid v.$border;
+  border-radius: v.$radius-full;
+  font-size: v.$text-sm;
+  font-weight: 500;
+  color: v.$text-secondary;
+  transition: all v.$transition-fast;
+
+  &:hover {
+    border-color: v.$text-primary;
+    color: v.$text-primary;
+  }
+}
+
+.perks {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: v.$space-6;
+  margin-top: v.$space-16;
+  padding-top: v.$space-10;
+  border-top: 1px solid v.$border;
+  width: 100%;
+}
+
+.perk {
+  @include m.flex-col;
+  align-items: center;
+  gap: v.$space-2;
+  text-align: center;
+}
+
+.perkIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: v.$radius-xl;
+  background: v.$bg-secondary;
+  @include m.flex-center;
+  color: v.$text-secondary;
+}
+
+.perkTitle {
+  font-size: v.$text-sm;
+  font-weight: 600;
+}
+
+.perkDesc {
+  font-size: v.$text-xs;
+  color: v.$text-secondary;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

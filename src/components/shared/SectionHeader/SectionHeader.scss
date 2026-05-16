@@ -1,0 +1,40 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.section-header {
+  @include m.flex-between;
+  align-items: flex-end;
+  gap: v.$space-4;
+  margin-bottom: v.$space-10;
+
+  .left {
+    @include m.flex-col;
+    gap: v.$space-2;
+  }
+
+  .label {
+    @include m.label-text;
+    color: v.$text-tertiary;
+  }
+
+  .title {
+    @include m.heading-lg;
+    color: v.$text-primary;
+  }
+
+  .viewAll {
+    font-size: v.$text-sm;
+    font-weight: 500;
+    color: v.$text-secondary;
+    white-space: nowrap;
+    border-bottom: 1px solid v.$border;
+    padding-bottom: 2px;
+    transition: color v.$transition-fast, border-color v.$transition-fast;
+    flex-shrink: 0;
+
+    &:hover {
+      color: v.$text-primary;
+      border-color: v.$text-primary;
+    }
+  }
+}

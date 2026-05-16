@@ -1,0 +1,92 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.featured-collections {
+  @include m.container;
+  margin-bottom: v.$space-24;
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-4;
+
+    @include m.md { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    position: relative;
+    border-radius: v.$radius-2xl;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 380px;
+    @include m.flex-col;
+    justify-content: flex-end;
+    transition: box-shadow v.$transition-base;
+
+    &:hover {
+      box-shadow: v.$shadow-xl;
+
+      .cardImage { transform: scale(1.06); }
+      .arrow { transform: translateX(4px); }
+    }
+  }
+
+  .imageWrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .cardImage {
+    @include m.img-cover;
+    transition: transform v.$transition-slow;
+  }
+
+  .gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.15) 50%,
+      transparent 100%
+    );
+  }
+
+  .body {
+    position: relative;
+    z-index: 1;
+    padding: v.$space-6;
+    @include m.flex-between;
+    align-items: flex-end;
+  }
+
+  .text {
+    @include m.flex-col;
+    gap: v.$space-1;
+  }
+
+  .title {
+    font-size: v.$text-xl;
+    font-weight: 700;
+    color: v.$white;
+    letter-spacing: -0.025em;
+  }
+
+  .subtitle {
+    font-size: v.$text-sm;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: v.$radius-full;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    @include m.flex-center;
+    color: v.$white;
+    transition: transform v.$transition-fast;
+    flex-shrink: 0;
+  }
+}

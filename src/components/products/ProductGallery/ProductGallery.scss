@@ -1,0 +1,42 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.product-gallery {
+  @include m.flex-col;
+  gap: v.$space-3;
+
+  .main {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: v.$radius-xl;
+    overflow: hidden;
+    background: v.$bg-secondary;
+  }
+
+  .mainImage {
+    @include m.img-cover;
+    transition: opacity v.$transition-base;
+  }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: v.$space-2;
+  }
+
+  .thumb {
+    aspect-ratio: 1;
+    border-radius: v.$radius-md;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color v.$transition-fast;
+
+    &.active { border-color: v.$text-primary; }
+    &:hover:not(.active) { border-color: v.$border-dark; }
+  }
+
+  .thumbImage {
+    @include m.img-cover;
+  }
+}

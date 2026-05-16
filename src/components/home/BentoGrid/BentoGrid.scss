@@ -1,0 +1,127 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.bento-grid {
+  @include m.container;
+  margin-bottom: v.$space-24;
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-4;
+
+    @include m.md { grid-template-columns: repeat(2, 1fr); }
+
+    @include m.lg {
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto auto;
+    }
+  }
+
+  .cell {
+    @include m.lg {
+      &:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+      &:nth-child(2) { grid-column: span 4; }
+      &:nth-child(3) { grid-column: span 3; }
+      &:nth-child(4) { grid-column: span 4; }
+      &:nth-child(5) { grid-column: span 3; }
+    }
+  }
+
+  .card {
+    position: relative;
+    border-radius: v.$radius-2xl;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow v.$transition-base;
+
+    &:hover {
+      box-shadow: v.$shadow-xl;
+
+      .image { transform: scale(1.04); }
+      .overlay { opacity: 1; }
+    }
+  }
+
+  .imageWrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cell:nth-child(1) .imageWrapper {
+    aspect-ratio: 2 / 3;
+
+    @include m.lg {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 500px;
+    }
+  }
+
+  .cell:not(:nth-child(1)) .imageWrapper {
+    aspect-ratio: 4 / 3;
+  }
+
+  .image {
+    @include m.img-cover;
+    transition: transform v.$transition-slow;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity v.$transition-base;
+  }
+
+  .styledBody {
+    flex: 1;
+    padding: v.$space-5 v.$space-5 v.$space-6;
+    @include m.flex-between;
+    align-items: flex-end;
+  }
+
+  .meta {
+    @include m.flex-col;
+    gap: v.$space-1;
+  }
+
+  .catLabel {
+    @include m.label-text;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 10px;
+  }
+
+  .productName {
+    font-size: v.$text-lg;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: v.$text-primary;
+    max-width: 200px;
+    @include m.truncate(2);
+  }
+
+  .price {
+    font-size: v.$text-base;
+    font-weight: 700;
+    color: v.$text-primary;
+  }
+
+  .shopBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: v.$radius-full;
+    background: v.$white;
+    @include m.flex-center;
+    box-shadow: v.$shadow-md;
+    flex-shrink: 0;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      background: v.$text-primary;
+      color: v.$white;
+      transform: scale(1.05);
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.empty-state {
+  @include m.flex-col;
+  align-items: center;
+  text-align: center;
+  padding: v.$space-20 v.$space-8;
+  gap: v.$space-4;
+
+  .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: v.$radius-xl;
+    background: v.$bg-secondary;
+    @include m.flex-center;
+    color: v.$text-tertiary;
+  }
+
+  .title {
+    font-size: v.$text-xl;
+    font-weight: 600;
+    color: v.$text-primary;
+    letter-spacing: -0.02em;
+  }
+
+  .description {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  .action {
+    margin-top: v.$space-2;
+  }
+
+  .actionBtn {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 v.$space-8;
+    background: v.$text-primary;
+    color: v.$white;
+    border-radius: v.$radius-full;
+    font-size: v.$text-sm;
+    font-weight: 600;
+    transition: all v.$transition-fast;
+
+    &:hover { background: #2c2c2c; }
+  }
+}

@@ -1,0 +1,150 @@
+@use "./variables" as v;
+
+// ─── Layout ─────────────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+
+  @include lg {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+// ─── Responsive ─────────────────────────────────────────────────────────────
+@mixin sm {
+  @media (min-width: v.$bp-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: v.$bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: v.$bp-lg) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: v.$bp-xl) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media (min-width: v.$bp-2xl) {
+    @content;
+  }
+}
+
+// ─── Typography ─────────────────────────────────────────────────────────────
+@mixin heading-hero {
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+@mixin heading-xl {
+  font-size: clamp(2rem, 4vw, v.$text-6xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@mixin heading-lg {
+  font-size: clamp(1.5rem, 3vw, v.$text-4xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+@mixin heading-md {
+  font-size: clamp(1.125rem, 2vw, v.$text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@mixin body-text {
+  font-size: v.$text-base;
+  line-height: 1.65;
+  color: v.$text-secondary;
+}
+
+@mixin label-text {
+  font-size: v.$text-xs;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// ─── Utilities ──────────────────────────────────────────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@mixin hover-lift {
+  transition:
+    transform v.$transition-base,
+    box-shadow v.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: v.$shadow-xl;
+  }
+}
+
+@mixin card-base {
+  border-radius: v.$radius-xl;
+  overflow: hidden;
+  background: v.$bg-card;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid v.$text-primary;
+    outline-offset: 2px;
+  }
+}

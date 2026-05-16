@@ -1,0 +1,103 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.payment-methods {
+  @include m.flex-col;
+  gap: v.$space-4;
+
+  .title {
+    font-size: v.$text-lg;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding-bottom: v.$space-3;
+    border-bottom: 1px solid v.$border;
+  }
+
+  .options {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: v.$space-4;
+    padding: v.$space-4 v.$space-5;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-lg;
+    cursor: pointer;
+    transition: all v.$transition-fast;
+
+    &.selected {
+      border-color: v.$text-primary;
+      background: v.$bg-secondary;
+    }
+
+    &:hover:not(.selected) { border-color: v.$border-dark; }
+  }
+
+  .radio {
+    width: 18px;
+    height: 18px;
+    border-radius: v.$radius-full;
+    border: 2px solid v.$border-dark;
+    @include m.flex-center;
+    flex-shrink: 0;
+    transition: all v.$transition-fast;
+  }
+
+  .option.selected .radio {
+    border-color: v.$text-primary;
+    background: v.$text-primary;
+  }
+
+  .radioDot {
+    width: 7px;
+    height: 7px;
+    border-radius: v.$radius-full;
+    background: v.$white;
+  }
+
+  .optionLabel {
+    @include m.flex-col;
+    gap: 2px;
+  }
+
+  .optionName {
+    font-size: v.$text-sm;
+    font-weight: 600;
+    color: v.$text-primary;
+  }
+
+  .optionDesc {
+    font-size: v.$text-xs;
+    color: v.$text-secondary;
+  }
+
+  .cardFields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-3;
+    margin-top: v.$space-2;
+
+    @include m.sm { grid-template-columns: 1fr 1fr; }
+  }
+
+  .input {
+    height: 44px;
+    padding: 0 v.$space-4;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-md;
+    font-size: v.$text-sm;
+    color: v.$text-primary;
+    font-family: v.$font-sans;
+    background: v.$white;
+    outline: none;
+    transition: border-color v.$transition-fast;
+    grid-column: span 2;
+
+    &.half { grid-column: span 1; }
+    &:focus { border-color: v.$text-primary; }
+    &::placeholder { color: v.$text-tertiary; }
+  }
+}

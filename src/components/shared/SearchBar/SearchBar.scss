@@ -1,0 +1,52 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.search-bar {
+  position: relative;
+  width: 100%;
+
+  .icon {
+    position: absolute;
+    left: v.$space-4;
+    top: 50%;
+    transform: translateY(-50%);
+    color: v.$text-tertiary;
+    pointer-events: none;
+  }
+
+  .input {
+    width: 100%;
+    height: 48px;
+    padding-left: 44px;
+    padding-right: v.$space-4;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-lg;
+    background: v.$white;
+    font-size: v.$text-sm;
+    color: v.$text-primary;
+    font-family: v.$font-sans;
+    transition: border-color v.$transition-fast;
+    outline: none;
+
+    &::placeholder { color: v.$text-tertiary; }
+    &:focus { border-color: v.$text-primary; }
+  }
+
+  .clearBtn {
+    position: absolute;
+    right: v.$space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: v.$text-tertiary;
+    width: 28px;
+    height: 28px;
+    border-radius: v.$radius-sm;
+    @include m.flex-center;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      color: v.$text-primary;
+      background: v.$bg-secondary;
+    }
+  }
+}

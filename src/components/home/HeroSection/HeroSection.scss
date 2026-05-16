@@ -1,0 +1,162 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  @include m.container;
+  padding-top: v.$space-16;
+  padding-bottom: v.$space-16;
+
+  @include m.lg {
+    padding-top: v.$space-24;
+    padding-bottom: v.$space-20;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-10;
+    align-items: center;
+
+    @include m.lg {
+      grid-template-columns: 1fr 1fr;
+      gap: v.$space-16;
+    }
+  }
+
+  .content {
+    @include m.flex-col;
+    gap: v.$space-6;
+    animation: heroFadeIn 0.6s ease both;
+  }
+
+  .label {
+    @include m.label-text;
+    color: v.$text-tertiary;
+    display: flex;
+    align-items: center;
+    gap: v.$space-2;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: v.$text-tertiary;
+    }
+  }
+
+  .headline {
+    @include m.heading-hero;
+    color: v.$text-primary;
+
+    em {
+      font-style: italic;
+      color: v.$text-secondary;
+    }
+  }
+
+  .subtext {
+    font-size: v.$text-lg;
+    color: v.$text-secondary;
+    max-width: 400px;
+    line-height: 1.65;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: v.$space-4;
+    margin-top: v.$space-2;
+  }
+
+  .ctaPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-2;
+    height: 52px;
+    padding: 0 v.$space-8;
+    background: v.$text-primary;
+    color: v.$white;
+    border-radius: v.$radius-full;
+    font-size: v.$text-sm;
+    font-weight: 600;
+    transition: all v.$transition-base;
+    @include m.focus-ring;
+
+    &:hover {
+      background: #2c2c2c;
+      transform: translateY(-1px);
+      box-shadow: v.$shadow-lg;
+    }
+  }
+
+  .visual {
+    position: relative;
+    animation: heroSlideUp 0.7s ease 0.1s both;
+  }
+
+  .mainCard {
+    border-radius: v.$radius-2xl;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    position: relative;
+  }
+
+  .mainImage {
+    @include m.img-cover;
+    transition: transform v.$transition-slow;
+
+    &:hover { transform: scale(1.02); }
+  }
+
+  .floatingCard {
+    position: absolute;
+    bottom: v.$space-6;
+    left: v.$space-6;
+    right: v.$space-6;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: v.$radius-xl;
+    padding: v.$space-4 v.$space-5;
+    @include m.flex-between;
+    align-items: center;
+    box-shadow: v.$shadow-xl;
+  }
+
+  .cardProductName {
+    font-size: v.$text-sm;
+    font-weight: 600;
+    color: v.$text-primary;
+  }
+
+  .cardProductPrice {
+    font-size: v.$text-xs;
+    color: v.$text-secondary;
+    margin-top: 2px;
+  }
+
+  .cardBtn {
+    height: 36px;
+    padding: 0 v.$space-4;
+    background: v.$text-primary;
+    color: v.$white;
+    border-radius: v.$radius-full;
+    font-size: v.$text-xs;
+    font-weight: 600;
+    transition: all v.$transition-fast;
+    white-space: nowrap;
+
+    &:hover { background: #333; }
+  }
+}

@@ -1,0 +1,45 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.cart-page {
+  @include m.container;
+  padding-top: v.$space-10;
+  padding-bottom: v.$space-24;
+
+  .header {
+    @include m.flex-between;
+    align-items: flex-end;
+    margin-bottom: v.$space-10;
+  }
+
+  .title {
+    @include m.heading-lg;
+  }
+
+  .count {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+  }
+
+  .clearBtn {
+    font-size: v.$text-sm;
+    color: v.$text-tertiary;
+    transition: color v.$transition-fast;
+
+    &:hover { color: #e85c4a; }
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-10;
+
+    @include m.lg {
+      grid-template-columns: 1fr 360px;
+    }
+  }
+
+  .items {
+    @include m.flex-col;
+  }
+}

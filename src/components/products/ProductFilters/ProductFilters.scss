@@ -1,0 +1,88 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.product-filters {
+  @include m.flex-col;
+  gap: v.$space-6;
+
+  .section {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .sectionTitle {
+    font-size: v.$text-xs;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: v.$text-tertiary;
+  }
+
+  .categoryList {
+    @include m.flex-col;
+    gap: v.$space-1;
+  }
+
+  .categoryBtn {
+    @include m.flex-between;
+    padding: v.$space-2 v.$space-3;
+    border-radius: v.$radius-md;
+    font-size: v.$text-sm;
+    font-weight: 500;
+    color: v.$text-secondary;
+    transition: all v.$transition-fast;
+    text-align: left;
+
+    &:hover {
+      background: v.$bg-secondary;
+      color: v.$text-primary;
+    }
+
+    &.active {
+      background: v.$text-primary;
+      color: v.$white;
+    }
+  }
+
+  .count {
+    font-size: v.$text-xs;
+    opacity: 0.6;
+  }
+
+  .priceRange {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .priceLabels {
+    @include m.flex-between;
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+  }
+
+  .rangeInput {
+    width: 100%;
+    accent-color: v.$text-primary;
+    cursor: pointer;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid v.$border;
+    margin: v.$space-2 0;
+  }
+
+  .resetBtn {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    border-bottom: 1px solid v.$border;
+    padding-bottom: 2px;
+    transition: all v.$transition-fast;
+    align-self: flex-start;
+
+    &:hover {
+      color: v.$text-primary;
+      border-color: v.$text-primary;
+    }
+  }
+}

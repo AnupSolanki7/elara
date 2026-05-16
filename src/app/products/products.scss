@@ -1,0 +1,88 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.products-page {
+  @include m.container;
+  padding-top: v.$space-12;
+  padding-bottom: v.$space-24;
+
+  .header {
+    margin-bottom: v.$space-10;
+  }
+
+  .title {
+    @include m.heading-xl;
+    margin-bottom: v.$space-2;
+  }
+
+  .subtitle {
+    font-size: v.$text-base;
+    color: v.$text-secondary;
+  }
+
+  .controls {
+    @include m.flex-between;
+    flex-wrap: wrap;
+    gap: v.$space-4;
+    margin-bottom: v.$space-6;
+  }
+
+  .searchWrap {
+    flex: 1;
+    min-width: 200px;
+    max-width: 360px;
+  }
+
+  .sortWrap {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  .sortLabel {
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    white-space: nowrap;
+  }
+
+  .sortSelect {
+    height: 40px;
+    padding: 0 v.$space-4;
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-lg;
+    font-size: v.$text-sm;
+    color: v.$text-primary;
+    font-family: v.$font-sans;
+    background: v.$white;
+    outline: none;
+    cursor: pointer;
+    transition: border-color v.$transition-fast;
+
+    &:focus {
+      border-color: v.$text-primary;
+    }
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-8;
+
+    @include m.lg {
+      grid-template-columns: 220px 1fr;
+      gap: v.$space-10;
+    }
+  }
+
+  .sidebar {
+    display: none;
+
+    @include m.lg {
+      display: block;
+    }
+  }
+
+  .content {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,81 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.cart-summary {
+  border: 1.5px solid v.$border;
+  border-radius: v.$radius-xl;
+  padding: v.$space-6;
+  @include m.flex-col;
+  gap: v.$space-5;
+  position: sticky;
+  top: 80px;
+
+  .title {
+    font-size: v.$text-lg;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .lines {
+    @include m.flex-col;
+    gap: v.$space-3;
+  }
+
+  .line {
+    @include m.flex-between;
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+  }
+
+  .lineValue {
+    color: v.$text-primary;
+    font-weight: 500;
+  }
+
+  .free {
+    color: #16a34a;
+    font-weight: 600;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid v.$border;
+    margin: v.$space-1 0;
+  }
+
+  .total {
+    @include m.flex-between;
+    font-size: v.$text-base;
+    font-weight: 700;
+  }
+
+  .checkoutBtn {
+    width: 100%;
+    height: 52px;
+    background: v.$text-primary;
+    color: v.$white;
+    border-radius: v.$radius-lg;
+    font-size: v.$text-sm;
+    font-weight: 600;
+    transition: all v.$transition-fast;
+
+    &:hover { background: #2c2c2c; }
+  }
+
+  .continueLink {
+    text-align: center;
+    font-size: v.$text-sm;
+    color: v.$text-secondary;
+    transition: color v.$transition-fast;
+
+    &:hover { color: v.$text-primary; }
+  }
+
+  .note {
+    @include m.flex-center;
+    gap: v.$space-2;
+    font-size: v.$text-xs;
+    color: v.$text-tertiary;
+    text-align: center;
+  }
+}

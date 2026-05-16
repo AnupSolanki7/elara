@@ -1,0 +1,87 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.checkout-page {
+  @include m.container;
+  padding-top: v.$space-10;
+  padding-bottom: v.$space-24;
+
+  .title {
+    @include m.heading-lg;
+    margin-bottom: v.$space-10;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-10;
+
+    @include m.lg {
+      grid-template-columns: 1fr 380px;
+      gap: v.$space-16;
+    }
+  }
+
+  .sidebar {
+    @include m.flex-col;
+    gap: v.$space-4;
+  }
+
+  .orderItems {
+    border: 1.5px solid v.$border;
+    border-radius: v.$radius-xl;
+    padding: v.$space-5;
+  }
+
+  .orderTitle {
+    font-size: v.$text-sm;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: v.$text-tertiary;
+    margin-bottom: v.$space-4;
+  }
+
+  .orderItem {
+    display: flex;
+    gap: v.$space-3;
+    align-items: center;
+    padding: v.$space-3 0;
+    border-bottom: 1px solid v.$border;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  .orderImg {
+    position: relative;
+    width: 56px;
+    height: 70px;
+    border-radius: v.$radius-md;
+    overflow: hidden;
+    background: v.$bg-secondary;
+    flex-shrink: 0;
+  }
+
+  .orderMeta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .orderName {
+    font-size: v.$text-sm;
+    font-weight: 600;
+    @include m.truncate;
+  }
+
+  .orderSub {
+    font-size: v.$text-xs;
+    color: v.$text-secondary;
+    margin-top: 2px;
+  }
+
+  .orderPrice {
+    font-size: v.$text-sm;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
