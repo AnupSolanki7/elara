@@ -170,17 +170,6 @@ export default function ProductDetailClient({ product }: Props) {
           </div>
         </div>
       </div>
-
-      {relatedProducts.length > 0 && (
-        <div className="related">
-          <SectionHeader
-            label="You may also like"
-            title="Related Products"
-            viewAllHref={`/products?category=${product.category}`}
-          />
-          <ProductGrid products={relatedProducts} />
-        </div>
-      )}
     </div>
   );
 }
